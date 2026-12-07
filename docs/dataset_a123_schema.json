@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dataset A123 25C DST US06 FUDS Schema",
+  "description": "Esquema estrutural e estatístico da base experimental utilizada para comparação com o modelo Random Forest.",
+  "sourceFile": "public/assets/aistudio/A123_25C_DST_US06_FUDS_720a8193.csv",
+  "samplingRateHz": 1.0,
+  "ambientTemperatureChamber_C": 25.0,
+  "totalRows": 43950,
+  "cells": ["A1-007", "A1-008"],
+  "drivingProfiles": ["DST", "US06", "FUDS"],
+  "columns": [
+    {
+      "name": "celula",
+      "type": "string",
+      "enum": ["A1-007", "A1-008"],
+      "description": "Identificador físico da célula LiFePO4 testada."
+    },
+    {
+      "name": "perfil",
+      "type": "string",
+      "enum": ["DST", "US06", "FUDS"],
+      "description": "Ciclo dinâmico de condução aplicado (Dynamic Stress Test, US06 Highway, Federal Urban Driving Schedule)."
+    },
+    {
+      "name": "tempo_s",
+      "type": "number",
+      "unit": "s",
+      "min": 0.0,
+      "max": 7605.72,
+      "description": "Timestamp contínuo de aquisição em segundos."
+    },
+    {
+      "name": "corrente_A",
+      "type": "number",
+      "unit": "A",
+      "min": -3.85,
+      "max": 2.06,
+      "description": "Corrente medida (negativa em descarga, positiva em carga/regeneração)."
+    },
+    {
+      "name": "tensao_V",
+      "type": "number",
+      "unit": "V",
+      "min": 1.938,
+      "max": 3.781,
+      "description": "Tensão terminal da célula em Volts."
+    },
+    {
+      "name": "temperatura_C",
+      "type": "number",
+      "unit": "°C",
+      "min": 26.51,
+      "max": 27.98,
+      "description": "Temperatura superficial da célula durante o ciclo."
+    },
+    {
+      "name": "SOC_ref",
+      "type": "number",
+      "unit": "%",
+      "min": 0.0,
+      "max": 100.0,
+      "description": "Estado de carga de referência utilizado como ground truth na validação."
+    }
+  ]
+}

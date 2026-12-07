@@ -1,0 +1,6 @@
+{
+  "name": "EV-SoC ForestLab",
+  "description": "Simulador animado para estimação do Estado de Carga (SoC) em baterias de veículos elétricos usando Random Forest, processamento em nuvem e comparação com dados experimentais em CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

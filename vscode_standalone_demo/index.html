@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EV-SoC Demo Standalone (VS Code Live Server)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">EV-SoC ForestLab · Standalone</div>
+      <div class="meta">Sulaiman &amp; Mustaffa (2024) · Random Forest 25 Árvores</div>
+    </header>
+
+    <main class="container">
+      <section class="panel controls">
+        <h2>Parâmetros da Bateria</h2>
+        <label>
+          <span>Tensão (V): <strong id="val-v">3.350 V</strong></span>
+          <input id="in-v" type="range" min="1.95" max="3.80" step="0.005" value="3.35" />
+        </label>
+        <label>
+          <span>Corrente (A): <strong id="val-i">-0.48 A</strong></span>
+          <input id="in-i" type="range" min="-4.00" max="2.50" step="0.02" value="-0.48" />
+        </label>
+        <label>
+          <span>Temp. Bateria (°C): <strong id="val-tb">27.1 °C</strong></span>
+          <input id="in-tb" type="range" min="10.0" max="45.0" step="0.1" value="27.1" />
+        </label>
+        <label>
+          <span>Temp. Ambiente (°C): <strong id="val-ta">25.0 °C</strong></span>
+          <input id="in-ta" type="range" min="-5.0" max="45.0" step="0.5" value="25.0" />
+        </label>
+        <button id="btn-replay" type="button">Alternar Replay DST</button>
+      </section>
+
+      <section class="panel stage">
+        <div class="kpis">
+          <div class="kpi">
+            <span>SoC Random Forest (25 árev.)</span>
+            <strong id="out-soc-rf">-- %</strong>
+          </div>
+          <div class="kpi">
+            <span>SoC ELM Baseline</span>
+            <strong id="out-soc-elm">-- %</strong>
+          </div>
+          <div class="kpi">
+            <span>Fluxo Elétrico</span>
+            <strong id="out-flow">Descarga</strong>
+          </div>
+        </div>
+
+        <div class="battery-frame">
+          <div class="busbar" id="busbar"></div>
+          <div class="battery-body">
+            <div class="battery-fill" id="battery-fill"></div>
+            <div class="battery-cap"></div>
+          </div>
+        </div>
+
+        <h3>Pacote JSON Simulado (Nuvem)</h3>
+        <pre id="json-preview" class="json-box"></pre>
+      </section>
+    </main>
+
+    <script src="simulator.js"></script>
+  </body>
+</html>
